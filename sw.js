@@ -1,7 +1,7 @@
 /* SHIELD LAB · service worker
    문서는 network-first(no-store), 정적 자산은 stale-while-revalidate.
    새 배포가 감지되면 controllerchange 에서 한 번만 새로고침합니다. */
-const VERSION = 'shield-lab-v3.2.0-r2';
+const VERSION = 'shield-lab-v3.2.0-r3';
 const CORE = [
   './',
   './index.html',

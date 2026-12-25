@@ -41,7 +41,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#0f1315);--card:light-dark(#fff,#171c1f);--paper:light-dark(#fffdf8,#1a1f22);--ink:light-dark(#14181b,#e9ecee);--mute:light-dark(#5b6369,#9aa4ab);--line:light-dark(#dcd8d1,#2a3236);--acc:#e5322d;--deep:light-dark(#13292e,#0a1a1d);--teal:light-dark(#1d6b72,#5fb7bf);--ok:light-dark(#1d7a43,#7fd48a);--fs:18px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#0f1315);--card:light-dark(#fff,#171c1f);--paper:light-dark(#fffdf8,#1a1f22);--ink:light-dark(#14181b,#e9ecee);--mute:light-dark(#5b6369,#9aa4ab);--line:light-dark(#dcd8d1,#2a3236);--acc:light-dark(#d3271f,#e5322d);--deep:light-dark(#13292e,#0a1a1d);--teal:light-dark(#1d6b72,#5fb7bf);--ok:light-dark(#1d7a43,#7fd48a);--fs:18px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -67,7 +67,7 @@ button{font-family:inherit;color:inherit}
 <style>
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:var(--safe-top)}
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;flex:none}
+.logo{display:flex;align-items:center;min-height:44px;gap:10px;font-weight:700;font-size:19px;text-decoration:none;flex:none}
 .tnav{display:flex;gap:2px;margin-left:12px}
 .hback{flex:none;width:44px;height:44px;margin-left:-8px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
 .hback[hidden]{display:none}.top .wrap{gap:12px}
@@ -81,7 +81,7 @@ button{font-family:inherit;color:inherit}
 <header class="top">
  <div class="wrap">
   <button class="hback" id="backBtn" type="button" aria-label="뒤로 가기" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <a class="logo" href="#home" aria-label="SHIELD LAB 홈"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#e5322d"/><path d="M10 23V7m0 1h10l-2.5 4L20 16H10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg>SHIELD LAB</a>
+  <a class="logo" href="#home" aria-label="SHIELD LAB 홈"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#d3271f"/><path d="M10 23V7m0 1h10l-2.5 4L20 16H10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg>SHIELD LAB</a>
   <nav class="tnav" aria-label="주 메뉴"><a href="#home" data-nav="home">홈</a><a href="#learn" data-nav="learn">서재</a><a href="#practice" data-nav="practice">실습</a><a href="#rank" data-nav="rank">랭킹</a><a href="#settings" data-nav="settings">설정</a></nav>
   <button class="sbtn" id="openCmd" aria-label="챕터와 문제 검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>챕터·용어·문제 검색</span><kbd>Ctrl K</kbd></button>
   <a class="xpill" href="#badges" title="레벨과 배지"><span id="xLv">Lv.1</span><div class="bar"><i id="xBar" style="width:0"></i></div><small id="xXp">0 XP</small></a>
@@ -150,7 +150,7 @@ button{font-family:inherit;color:inherit}
 <style>
 .book{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;border-radius:4px 12px 12px 4px;padding:14px 14px 12px 20px;background:var(--bk);color:#fff;text-decoration:none;box-shadow:inset 8px 0 0 #0003,0 10px 24px -12px #0009;cursor:pointer;border:0;text-align:left;font:inherit;transition:transform .2s}
 .book:hover{transform:translateY(-4px)}
-.book .no{font:600 11px "JetBrains Mono",monospace;opacity:.8}
+.book .no{font:600 12px "JetBrains Mono",monospace;opacity:.8}
 .book b{font-size:clamp(16px,1.9vw,22px);line-height:1.15;margin-top:8px}
 .book small{font-size:12px;opacity:.85;margin-top:6px;line-height:1.35}
 .book .ft{margin-top:auto;font-size:12px;opacity:.9}
@@ -199,7 +199,7 @@ body.reading .tabbar,body.reading footer{display:none}
 .page{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;padding:20px 16px}
 .sheet{width:100%;max-width:720px;height:100%;overflow-y:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,44px);box-shadow:0 18px 40px -28px #0008;font-size:var(--fs);display:flex;flex-direction:column;position:relative}
 .sheet .pno{margin-top:auto;padding-top:20px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
-.sheet .kick{font-size:13px;font-weight:700;color:var(--bk);margin-bottom:10px}
+.sheet .kick{font-size:13px;font-weight:700;color:light-dark(var(--bk),color-mix(in srgb,var(--bk) 40%,#fff));margin-bottom:10px}
 .sheet h1{font-size:clamp(28px,4.4vw,42px)}
 .sheet h2{font-size:1.45em;margin-bottom:.6em}
 .sheet p{margin:0 0 1em;line-height:1.75}
@@ -264,7 +264,7 @@ body.reading .tabbar,body.reading footer{display:none}
 .face a{color:var(--teal);font-weight:600;font-size:14px;text-align:center}
 .fbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fbtns button{min-height:56px;border-radius:14px;font-weight:700;font-size:16px;cursor:pointer;border:2px solid var(--line);background:var(--card)}
-.fbtns .k{background:var(--teal);border-color:var(--teal);color:#fff}
+.fbtns .k{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#06191b)}
 .fdone{text-align:center;padding:40px 20px;border:1px dashed var(--line);border-radius:20px}
 .fdone b{display:block;font-size:26px;margin-bottom:8px}
 .ftools{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
@@ -299,7 +299,7 @@ body.reading .tabbar,body.reading footer{display:none}
 
 <!-- REWARDS UI -->
 <style>
-.xpill{flex:none;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:10px}
+.xpill{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:10px}
 .xpill:hover{background:var(--card)}.xpill .bar{width:72px}.xpill small{color:var(--mute);font-weight:600}
 @media(max-width:900px){.xpill .bar,.xpill small{display:none}}
 /* 아주 좀은 화면(≤360px)에서 헤더가 가로로 삐져나가지 않게 */
@@ -309,7 +309,7 @@ body.reading .tabbar,body.reading footer{display:none}
 .flipping{position:fixed;z-index:45;margin:0;pointer-events:none;transform-origin:left center;backface-visibility:hidden;will-change:transform}
 .flipping .shade{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#0000 30%,#0006);opacity:0;pointer-events:none}
 .stamp{position:absolute;top:22px;right:22px;width:104px;height:104px;border:5px double var(--acc);border-radius:50%;color:var(--acc);display:grid;place-items:center;text-align:center;font-weight:800;font-size:15px;line-height:1.15;transform:rotate(-14deg);background:color-mix(in srgb,var(--acc) 8%,transparent)}
-.stamp small{display:block;font-size:11px;font-weight:700}
+.stamp small{display:block;font-size:12px;font-weight:700}
 .stamp.gold{border-color:#c9a227;color:#b8901a;background:color-mix(in srgb,#e8c766 18%,transparent)}
 .stamp.anim{animation:stampIn .55s cubic-bezier(.2,1.5,.4,1)}
 @keyframes stampIn{0%{transform:scale(2.4) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(-14deg);opacity:1}}
@@ -323,7 +323,7 @@ body.reading .tabbar,body.reading footer{display:none}
 .book.gold{box-shadow:inset 8px 0 0 #0003,inset 0 0 0 3px #e8c766,0 10px 24px -12px #0009;overflow:hidden}
 .book.gold::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#0000 38%,#fff5 50%,#0000 62%);background-size:250% 100%;animation:sheen 3.5s ease-in-out infinite;pointer-events:none}
 @keyframes sheen{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
-.book .rib{position:absolute;top:10px;right:-30px;transform:rotate(40deg);background:#e8c766;color:#3a2c00;font-size:11px;font-weight:800;padding:3px 34px}
+.book .rib{position:absolute;top:10px;right:-30px;transform:rotate(40deg);background:#e8c766;color:#3a2c00;font-size:12px;font-weight:800;padding:3px 34px}
 /* home today */
 .today{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .tcard2{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none}
@@ -352,7 +352,7 @@ a.tcard2:hover{border-color:var(--acc)}
 .cpaper h2{font-size:clamp(30px,5vw,44px);letter-spacing:.02em;margin:6px 0}
 .cpaper .who{font-size:26px;font-weight:700;border-bottom:2px solid #c9a227;display:inline-block;padding:0 18px 4px;margin:14px 0}
 .cpaper p{margin:8px 0;line-height:1.7}
-.cpaper .seal{width:86px;height:86px;border-radius:50%;background:#e5322d;color:#fff;display:grid;place-items:center;margin:18px auto 0;font-weight:800;font-size:13px;box-shadow:inset 0 0 0 4px #fff6}
+.cpaper .seal{width:86px;height:86px;border-radius:50%;background:#d3271f;color:#fff;display:grid;place-items:center;margin:18px auto 0;font-weight:800;font-size:13px;box-shadow:inset 0 0 0 4px #fff6}
 .cpaper input{min-height:44px;font:16px 'IBM Plex Sans KR',sans-serif;padding:0 12px;border:1px solid #d8c9a0;border-radius:8px;background:#fff;color:#2a2112;text-align:center}
 .cpaper .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:10px;border:1px solid #d8c9a0;background:#fff;font-size:22px;cursor:pointer;color:#2a2112}
 body.reading #toast{bottom:calc(96px + var(--safe-bottom))}
@@ -673,8 +673,8 @@ const BADGES=[
  ['chall','완독왕','61장 전부 완독','#c9a227',()=>done.size>=LESSONS.length],
  ['book1','첫 책','책 한 권 완독','#c9a227',()=>R2.books.size>=1],
  ['book6','전권 완독','여섯 권 모두 완독','#c9a227',()=>R2.books.size>=6],
- ['q10','명사수','퀴즈 10개 연속 한 번에 정답','#e5322d',()=>R2.qstreak>=10],
- ['qbook','완벽한 책','한 권의 퀴즈를 모두 한 번에','#e5322d',()=>BOOKS.some((b,i)=>inBook(i).every(l=>R2.first.has(l.id)))],
+ ['q10','명사수','퀴즈 10개 연속 한 번에 정답','#d3271f',()=>R2.qstreak>=10],
+ ['qbook','완벽한 책','한 권의 퀴즈를 모두 한 번에','#d3271f',()=>BOOKS.some((b,i)=>inBook(i).every(l=>R2.first.has(l.id)))],
  ['frag1','보물 발견','첫 플래그 조각','#4a3a6b',()=>R2.frag.size>=1],
  ['fragb','조각 수집가','한 권의 조각 전부','#4a3a6b',()=>BOOKS.some((b,i)=>piecesOf(i).every(p=>R2.frag.has(p.lid)))],
  ['sec1','비밀 해제','비밀 문제 첫 해결','#4a3a6b',()=>SECRETS.some((s,i)=>solved.has('s'+i))],
@@ -685,9 +685,9 @@ const BADGES=[
  ['night','올빼미','자정~새벽 4시에 학습','#2f4d7a',()=>false],
  ['early','아침형','새벽 5~7시에 학습','#2f4d7a',()=>false],
  ['card50','카드 50장','용어 카드 50장 외움','#1d6b72',()=>known.size>=50],
- ['chal1','첫 해킹','실습 문제 첫 해결','#e5322d',()=>CH.some(c=>c.secret===undefined&&solved.has(c.id))],
- ['chalall','실습 정복','기본 실습 14문제 전부','#e5322d',()=>CH.filter(c=>c.secret===undefined).every(c=>solved.has(c.id))],
- ['hack1','첫 침투','모의 해킹 미션 첫 성공','#e5322d',()=>R2.hack.size>=1],
+ ['chal1','첫 해킹','실습 문제 첫 해결','#d3271f',()=>CH.some(c=>c.secret===undefined&&solved.has(c.id))],
+ ['chalall','실습 정복','기본 실습 14문제 전부','#d3271f',()=>CH.filter(c=>c.secret===undefined).every(c=>solved.has(c.id))],
+ ['hack1','첫 침투','모의 해킹 미션 첫 성공','#d3271f',()=>R2.hack.size>=1],
  ['hack6','전 구간 침투','모의 해킹 6미션 전부','#c9a227',()=>R2.hack.size>=6],
  ['lv5','Lv.5','레벨 5 달성','#14181b',()=>lvOf(R2.xp)>=4],
  ['lv10','Lv.10','레벨 10 달성','#14181b',()=>lvOf(R2.xp)>=9]];
