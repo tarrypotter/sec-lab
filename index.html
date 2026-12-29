@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./hack.css?v=3.2.0">
+<link rel="stylesheet" href="./hack.css?v=4.0.0">
 <style>
 /* 앱처럼 · 확대(핀치·더블탭·iOS 제스처) 고정 */
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -41,7 +41,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#0f1315);--card:light-dark(#fff,#171c1f);--paper:light-dark(#fffdf8,#1a1f22);--ink:light-dark(#14181b,#e9ecee);--mute:light-dark(#5b6369,#9aa4ab);--line:light-dark(#dcd8d1,#2a3236);--acc:light-dark(#d3271f,#e5322d);--deep:light-dark(#13292e,#0a1a1d);--teal:light-dark(#1d6b72,#5fb7bf);--ok:light-dark(#1d7a43,#7fd48a);--fs:18px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#0f1315);--card:light-dark(#fff,#171c1f);--paper:light-dark(#fffdf8,#1a1f22);--ink:light-dark(#14181b,#e9ecee);--mute:light-dark(#5b6369,#9aa4ab);--line:light-dark(#dcd8d1,#2a3236);--acc:light-dark(#d3271f,#e5322d);--accw:light-dark(#d3271f,#d22c27);--deep:light-dark(#13292e,#0a1a1d);--teal:light-dark(#1d6b72,#5fb7bf);--ok:light-dark(#1d7a43,#7fd48a);--fs:18px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -82,7 +82,7 @@ button{font-family:inherit;color:inherit}
  <div class="wrap">
   <button class="hback" id="backBtn" type="button" aria-label="뒤로 가기" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <a class="logo" href="#home" aria-label="SHIELD LAB 홈"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#d3271f"/><path d="M10 23V7m0 1h10l-2.5 4L20 16H10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg>SHIELD LAB</a>
-  <nav class="tnav" aria-label="주 메뉴"><a href="#home" data-nav="home">홈</a><a href="#learn" data-nav="learn">서재</a><a href="#practice" data-nav="practice">실습</a><a href="#rank" data-nav="rank">랭킹</a><a href="#settings" data-nav="settings">설정</a></nav>
+  <nav class="tnav" aria-label="주 메뉴"><a href="#home" data-nav="home">홈</a><a href="#learn" data-nav="learn">서재</a><a href="#lab" data-nav="practice">실습</a><a href="#rank" data-nav="rank">랭킹</a><a href="#settings" data-nav="settings">설정</a></nav>
   <button class="sbtn" id="openCmd" aria-label="챕터와 문제 검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>챕터·용어·문제 검색</span><kbd>Ctrl K</kbd></button>
   <a class="xpill" href="#badges" title="레벨과 배지"><span id="xLv">Lv.1</span><div class="bar"><i id="xBar" style="width:0"></i></div><small id="xXp">0 XP</small></a>
  </div>
@@ -104,8 +104,8 @@ button{font-family:inherit;color:inherit}
  <div class="hero"><div class="wrap">
   <div>
    <h1>여섯 권의 책으로<br>보안을 처음부터.</h1>
-   <p>정보보호학과 커리큘럼 순서대로 전공 기초부터 고급까지 61개 챕터예요. 책장을 넘기듯 읽고, 퀴즈로 확인하고, 카드로 복습하고, 직접 풀어 보세요.</p>
-   <div class="cta"><a class="btn pri" id="contBtn" href="#learn">읽기 시작하기</a><a class="btn" href="#cards">카드 복습</a></div>
+   <p>61개 장을 책장 넘기듯 읽고, 직접 뚫어 보고 막아 보세요.</p>
+   <div class="cta"><a class="btn pri" id="contBtn" href="#learn">읽기 시작하기</a><a class="btn" href="#lab">실습하기</a></div>
   </div>
   <div class="shelf" id="heroShelf" aria-label="책장"></div>
  </div></div>
@@ -133,16 +133,17 @@ button{font-family:inherit;color:inherit}
  @media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}}
  </style>
  <div class="band"><div class="wrap"><h2>오늘의 학습</h2><div class="today" id="statGrid"></div></div></div>
- <div class="band" id="recentBand" hidden><div class="wrap"><h2>최근 본 장</h2><p class="lead">읽었던 장을 다시 펼쳐 보세요. 서재에서 "읽은 장"만 모아 볼 수도 있어요.</p><div class="next" id="recentList"></div></div></div>
- <div class="band"><div class="wrap"><h2>다음에 읽을 챕터</h2><p class="lead">책 순서대로 아직 안 끝낸 챕터예요.</p><div class="next" id="nextList"></div></div></div>
+ <div class="band" id="recentBand" hidden><div class="wrap"><h2>최근 본 장</h2><div class="next" id="recentList"></div></div></div>
+ <div class="band"><div class="wrap"><h2>다음에 읽을 장</h2><div class="next" id="nextList"></div></div></div>
+ <div class="band"><div class="wrap"><h2>바로 해 보기</h2><div class="quick" id="quick"></div></div></div>
  <div class="band"><div class="wrap"><h2>분야별로 보기</h2><div class="cats" id="catList"></div></div></div>
- <div class="band"><div class="wrap"><h2>꼭 지켜야 할 이용 규칙</h2>
+ <div class="band"><div class="wrap"><details class="rulesd"><summary>이용 규칙</summary>
   <div class="rules">
    <div class="rule"><h3>허가된 대상만</h3><p>이 사이트의 실습과 내 PC의 실습 환경 외에는 시도하지 않아요. 허가 없는 접근은 정보통신망법 위반이에요.</p></div>
    <div class="rule"><h3>풀이는 끝난 뒤에</h3><p>진행 중인 대회 문제의 플래그와 풀이는 공유하지 않아요.</p></div>
    <div class="rule"><h3>남에게 피해 주지 않기</h3><p>공용 문제 서버에 과도한 요청이나 자동 스캐너를 돌리지 않아요.</p></div>
    <div class="rule"><h3>찾으면 제보</h3><p>실제 서비스의 취약점을 발견하면 운영사에 비공개로 알리고 추가 시험은 멈춰요.</p></div>
-  </div>
+  </div></details>
  </div></div>
 </section>
 
@@ -175,7 +176,7 @@ button{font-family:inherit;color:inherit}
 </style>
 <section data-view="learn">
  <div class="wrap">
-  <div class="phead"><h1>서재</h1><p class="lead">여섯 권을 순서대로 읽으면 정보보호학과 과정을 한 바퀴 돌아요. 책을 고르면 목차가 열려요.</p></div>
+  <div class="phead"><h1>서재</h1></div>
   <div class="lib" id="lib" role="group" aria-label="책 목록"></div>
   <div class="scroll" id="catChips" role="group" aria-label="분야 필터" style="margin-bottom:16px"></div>
   <div class="toc2"><aside class="binfo" id="binfo"></aside><div class="llist" id="lList"></div></div>
@@ -283,7 +284,7 @@ body.reading .tabbar,body.reading footer{display:none}
 <section data-view="cards">
  <div class="wrap">
   <div class="labseg" data-seg="cards"></div>
-  <div class="phead"><h1>카드 복습</h1><p class="lead">챕터에 나온 용어 카드예요. 눌러서 뒤집고, 아는 카드는 "알아요"로 덱에서 빼세요. 모르는 카드는 뒤로 돌아와 다시 나와요.</p></div>
+  <div class="phead"><h1>카드 복습</h1></div>
   <div class="deckbar"><div class="scroll" id="deckChips" role="group" aria-label="책 고르기"></div><label style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;min-height:44px"><input type="checkbox" id="onlyNew" checked style="width:20px;height:20px"> 아는 카드 빼기</label></div>
   <div class="fstage" id="fstage"></div>
  </div>
@@ -291,9 +292,9 @@ body.reading .tabbar,body.reading footer{display:none}
 
 <!-- BADGES -->
 <section data-view="badges"><div class="wrap">
- <div class="phead"><h1>기록과 배지</h1><p class="lead">읽은 쪽, 완독한 장, 모은 조각이 모두 여기에 쌓여요. 기록은 이 브라우저에 저장돼요.</p></div>
+ <div class="phead"><h1>기록과 배지</h1></div>
  <div class="sumrow" id="sumRow"></div>
- <h2 style="font-size:24px">배지 도감</h2><div class="bgrid" id="bGrid"></div>
+ <div id="calBox"></div><h2 style="font-size:24px">배지</h2><div class="bgrid" id="bGrid"></div>
  <h2 style="font-size:24px">수료증</h2><div class="certs" id="certList"></div>
 </div></section>
 
@@ -404,7 +405,7 @@ body.reading #toast{bottom:calc(96px + var(--safe-bottom))}
 <section data-view="practice">
  <div class="wrap">
   <div class="labseg" data-seg="practice"></div>
-  <div class="phead"><h1>실습 문제</h1><p class="lead">문제를 열고 직접 공격해서 플래그를 찾아 제출하세요. 막히면 관련 챕터를 먼저 읽어 보세요.</p></div>
+  <div class="phead"><h1>플래그 문제</h1></div>
   <div class="tools">
    <input id="q" type="search" placeholder="문제 이름이나 키워드" aria-label="문제 검색">
    <select id="lvSel" aria-label="난이도"><option value="0">모든 난이도</option><option value="1">입문</option><option value="2">초급</option><option value="3">중급</option></select>
@@ -419,6 +420,15 @@ body.reading #toast{bottom:calc(96px + var(--safe-bottom))}
 
 <!-- MOCK HACKING -->
 <section data-view="hack"><div class="wrap" style="padding-top:0"><div class="labseg" data-seg="hack"></div><div id="vHack" style="padding-top:22px;padding-bottom:64px"></div></div></section>
+
+<!-- 4.0 새 화면 (plus.js) -->
+<section data-view="lab"><div class="wrap " id="vLab"></div></section>
+<section data-view="defend"><div class="wrap nar" id="vDefend"></div></section>
+<section data-view="soc"><div class="wrap nar" id="vSoc"></div></section>
+<section data-view="exam"><div class="wrap nar" id="vExam"></div></section>
+<section data-view="glossary"><div class="wrap wide0" id="vGloss"></div></section>
+<section data-view="tools"><div class="wrap nar" id="vTools"></div></section>
+<section data-view="notes"><div class="wrap nar" id="vNotes"></div></section>
 
 <!-- RANK -->
 <style>
@@ -437,7 +447,7 @@ body.reading #toast{bottom:calc(96px + var(--safe-bottom))}
 </style>
 <section data-view="rank">
  <div class="wrap">
-  <div class="phead"><h1>랭킹</h1><p class="lead">읽은 쪽·완독·퀴즈·플래그 조각으로 얻은 경험치에 실습 문제 점수를 더해요. 다른 참가자는 예시 데이터예요.</p></div>
+  <div class="phead"><h1>랭킹</h1><p class="lead">다른 참가자는 예시예요.</p></div>
   <div class="rk"><div id="board"></div>
    <div class="mecard"><div style="color:#9fb1b3;font-weight:600">내 점수</div><div class="big" id="myPt">0</div><div class="bar"><i id="myBar"></i></div><p id="myTxt"></p><div class="split"><div><b id="myL">0</b>챕터 완료</div><div><b id="myC">0</b>문제 해결</div><div><b id="myH">0/6</b>모의 침투</div></div></div>
   </div>
@@ -480,7 +490,7 @@ body.reading #toast{bottom:calc(96px + var(--safe-bottom))}
 @media(max-width:600px){.setme{grid-template-columns:repeat(2,minmax(0,1fr))}.setcard{padding:16px 16px 18px}.sseg button{padding:0 12px}}
 </style>
 <section data-view="settings"><div class="wrap">
- <div class="phead"><h1>설정</h1><p class="lead">화면과 책 읽는 방식을 내게 맞추고, 이 브라우저에 쌓인 기록을 관리해요.</p></div>
+ <div class="phead"><h1>설정</h1></div>
  <div class="set" id="setRoot"></div>
 </div></section>
 
@@ -502,7 +512,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 <nav class="tabbar" aria-label="하단 메뉴">
  <a href="#home" data-nav="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>홈</a>
  <a href="#learn" data-nav="learn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 2 15.5-3.5 1z"/></svg>서재</a>
- <a href="#practice" data-nav="practice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4m0 1h11l-3 4 3 4H6"/></svg>실습</a>
+ <a href="#lab" data-nav="practice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4m0 1h11l-3 4 3 4H6"/></svg>실습</a>
  <a href="#settings" data-nav="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1A2 2 0 114 17l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1A1.7 1.7 0 004.6 9a1.7 1.7 0 00-.3-1.9L4.2 7A2 2 0 117 4.2l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1A2 2 0 1120 7l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>설정</a>
 </nav>
 
@@ -523,7 +533,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 </style>
 <div id="cmd" role="dialog" aria-modal="true" aria-label="검색">
  <div class="cbox">
-  <input id="cin" placeholder="챕터, 용어, 문제 검색 (예: XSS, 해시, 포인터)" autocomplete="off" aria-label="검색어">
+  <input id="cin" placeholder="챕터, 용어, 문제" autocomplete="off" aria-label="검색어">
   <div id="cres" role="listbox"></div>
   <div class="chint">↑↓ 이동 · Enter 열기 · Esc 닫기</div>
  </div>
@@ -579,12 +589,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){#toast{bottom:calc(84px + var(--safe-bottom))}}
 </style>
+<link rel="stylesheet" href="./plus.css?v=4.0.0">
 <div id="toast" role="status" aria-live="polite"></div>
 
 
-<script src="lessons.js?v=3.2.0"></script>
-<script src="challenges.js?v=3.2.0"></script>
-<script src="hacklab.js?v=3.2.0"></script>
+<script src="lessons.js?v=4.0.0"></script>
+<script src="challenges.js?v=4.0.0"></script>
+<script src="hacklab.js?v=4.0.0"></script>
+<script src="plus.js?v=4.0.0"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -689,6 +701,10 @@ const BADGES=[
  ['chalall','실습 정복','기본 실습 14문제 전부','#d3271f',()=>CH.filter(c=>c.secret===undefined).every(c=>solved.has(c.id))],
  ['hack1','첫 침투','모의 해킹 미션 첫 성공','#d3271f',()=>R2.hack.size>=1],
  ['hack6','전 구간 침투','모의 해킹 6미션 전부','#c9a227',()=>R2.hack.size>=6],
+ ['fix1','첫 방어','코드 고치기 첫 성공','#1d6b72',()=>SP.count().fix>=1],
+ ['fixall','방패장','코드 고치기 전부','#c9a227',()=>SP.count().fix>=SP.count().fixN],
+ ['soc50','야간 관제','관제 알림 50개 살펴봄','#2f4d7a',()=>SP.count().soc>=50],
+ ['exam5','시험 체질','모의고사 다섯 번','#d3271f',()=>SP.count().exam>=5],
  ['lv5','Lv.5','레벨 5 달성','#14181b',()=>lvOf(R2.xp)>=4],
  ['lv10','Lv.10','레벨 10 달성','#14181b',()=>lvOf(R2.xp)>=9]];
 const BICON='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>';
@@ -709,6 +725,7 @@ function onChapterDone(l,el){
 maxPts=CH.reduce((a,c)=>a+PT[c.l],0)+LEVELS[LEVELS.length-1][0]+6*HPT;
 /* HOME */
 function renderHome(){
+ const SC=SP.count();$('#quick').innerHTML=[['#defend','코드 고치기','위험한 줄 찾아 막기','<path d="M12 3l8 3v6c0 4.6-3.3 7.7-8 9-4.7-1.3-8-4.4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>'],['#soc','관제 연습','로그에서 공격 찾기','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M6.500 11l2.500-3 2.500 4 2-2.500h4M9 20h6"/>'],['#hack','모의 해킹',R2.hack.size+'/6','<path d="M4 6l5 6-5 6M12 18h8"/>'],['#exam','모의고사','배운 것 확인','<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.500 12l1.500 1.500 2.500-2.500M8.500 17h7"/>']].map(([h,t,d,p])=>`<a class="labt" href="${h}"><span class="li"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span><span class="lx"><b>${t}</b><small>${d}</small></span></a>`).join('');
  $('#heroShelf').innerHTML=BOOKS.map((b,i)=>bookHTML(i)).join('');
  const lt=last&&byId(last),nt=nextTodo(),cb=$('#contBtn');
  if(lt&&!done.has(lt.id)){cb.textContent='이어 읽기: '+lt.t;cb.href='#lesson-'+lt.id}
@@ -759,7 +776,7 @@ function pagesOf(l){
  const P=[];
  P.push({t:'표지',cls:'cover',html:`<div class="kick">BOOK ${l.lv+1} · ${LVN[l.lv]} · ${inBook(l.lv).indexOf(l)+1}장</div><h1>${esc(l.t)}</h1><div class="sum">${esc(l.sum)}</div><div class="mt"><span>${l.cat}</span><span>${l.min}분</span><span>{N}쪽</span>${done.has(l.id)?'<span>✓ 읽음</span>':''}</div><div class="hint">${rmode==='book'?'옆으로 넘기거나 아래 "다음" 버튼을 누르세요 →':'아래로 스크롤해 읽으세요 ↓'}</div>${R2.frag.has(l.id)?'':'<div class="hint">이 장 어딘가에 플래그 조각이 숨어 있어요.</div>'}`});
  const fi=hsh(l.id)%l.sec.length,hv=hsh(l.id+'#');
- l.sec.forEach((s,k)=>P.push({t:s[0],html:`<div class="kick">${esc(l.t)}</div><h2>${esc(s[0])}</h2><p>${esc(s[1])}</p>${k===fi&&!R2.frag.has(l.id)?`<button class="frag" type="button" aria-label="숨은 플래그 조각" style="top:${40+hv%45}%;left:${6+(hv>>7)%80}%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linejoin="round"><path d="M6 21V4m0 1h11l-3 4 3 4H6"/></svg></button>`:''}`}));
+ l.sec.forEach((s,k)=>P.push({t:s[0],html:`<div class="kick">${esc(l.t)}</div><h2>${esc(s[0])}</h2><p>${SP.sent(l.id,s[1])}</p>${k===fi&&!R2.frag.has(l.id)?`<button class="frag" type="button" aria-label="숨은 플래그 조각" style="top:${40+hv%45}%;left:${6+(hv>>7)%80}%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linejoin="round"><path d="M6 21V4m0 1h11l-3 4 3 4H6"/></svg></button>`:''}`}));
  if(l.code)P.push({t:'코드로 보기',html:`<div class="kick">코드로 보기</div><h2>취약한 코드 vs 안전한 코드</h2><div class="cmp"><div class="x"><span>✕ ${esc(l.code.bl)}<button class="cpbtn" type="button" data-copy>복사</button></span><pre>${esc(l.code.bad)}</pre></div><div class="o"><span>✓ ${esc(l.code.gl)}<button class="cpbtn" type="button" data-copy>복사</button></span><pre>${esc(l.code.good)}</pre></div></div>`});
  if(l.terms)P.push({t:'핵심 용어',html:`<div class="kick">핵심 용어</div><h2>이 장의 용어 ${l.terms.length}개</h2><div class="tgrid">${l.terms.map(([t,d])=>`<div class="tcard"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div><div class="pbtns" style="margin-top:16px"><a class="pbtn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="#cards" data-deck="${l.lv}">이 책 카드로 복습하기</a></div>`});
  P.push({t:'확인 퀴즈',quiz:1,html:`<div class="kick">확인 퀴즈</div><h2>${esc(l.quiz.q)}</h2><div class="opts">${l.quiz.o.map((o,k)=>`<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="why" id="why"></div>`});
@@ -773,7 +790,7 @@ function renderLesson(id){
  cur=l;last=id;sv('shieldlab-last',id);recent=[id,...recent.filter(x=>x!==id)].slice(0,8);sv('sl-recent',recent);
  const P=pagesOf(l);curP=P;np=P.length;const bc=BOOKS[l.lv].c;
  const R=$('#reader');R.className='reader'+(rmode==='list'?' list':'');R.style.setProperty('--bk',bc);
- R.innerHTML=`<div class="rbar"><a class="back" href="#learn-${l.lv}" aria-label="서재로">‹ 서재</a><div class="ttl"><small>${l.lv+1}권 ${LVN[l.lv]}</small>${esc(l.t)}</div><button type="button" class="tocbtn" id="tocBtn" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>목차</span></button><div class="seg" role="group" aria-label="보기 방식"><button type="button" data-mode="book" aria-pressed="${rmode==='book'}">책</button><button type="button" data-mode="list" aria-pressed="${rmode==='list'}">스크롤</button></div><div class="seg"><button type="button" data-fs="-1" aria-label="글자 작게">가-</button><button type="button" data-fs="1" aria-label="글자 크게">가+</button><button type="button" class="sndbtn" data-snd aria-pressed="${R2.snd}" aria-label="넘김 소리">소리</button></div></div>
+ R.innerHTML=`<div class="rbar"><a class="back" href="#learn-${l.lv}" aria-label="서재로">‹ 서재</a><div class="ttl"><small>${l.lv+1}권 ${LVN[l.lv]}</small>${esc(l.t)}</div><button type="button" class="tocbtn" id="tocBtn" aria-label="차례" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>목차</span></button><div class="seg" role="group" aria-label="보기 방식"><button type="button" data-mode="book" aria-pressed="${rmode==='book'}">책</button><button type="button" data-mode="list" aria-pressed="${rmode==='list'}">스크롤</button></div><div class="seg"><button type="button" data-fs="-1" aria-label="글자 작게">가-</button><button type="button" data-fs="1" aria-label="글자 크게">가+</button><button type="button" class="sndbtn" data-snd aria-pressed="${R2.snd}" aria-label="넘김 소리">소리</button></div></div>
  <div class="pages${rmode==='list'?' list':''}" id="pages" tabindex="-1">${P.map((p,k)=>`<div class="page"><section class="sheet${p.cls?' '+p.cls:''}" aria-label="${k+1}쪽" style="--edge:${rmode==='book'?edge(np-1-k):'0 0 #0000'}">${p.html.replace('{N}',np)}<div class="pno"><span>${esc(l.t)}</span><span>${k+1} / ${np}</span></div></section></div>`).join('')}</div>
  <div class="rnav"><button type="button" id="pPrev">‹ 이전</button><div class="mid"><span id="pLbl"></span><div class="bar"><i id="pgBar"></i></div><div class="dots" id="dots">${P.map(()=>'<i></i>').join('')}</div></div><button type="button" id="pNext" class="pri">다음 ›</button></div>`;
  document.body.classList.add('reading');
@@ -941,7 +958,7 @@ function search(q){
  const n=norm(q);
  const L=LESSONS.map(l=>{const hay=norm(l.t+' '+l.cat+' '+l.sum+' '+l.sec.map(s=>s[0]+' '+s[1]).join(' ')+' '+(l.terms||[]).map(t=>t.join(' ')).join(' '));let s=0;if(!n)s=1;else if(norm(l.t).includes(n))s=3;else if(hay.includes(n))s=1;return {k:'챕터',t:l.t,sub:(l.lv+1)+'권 '+LVN[l.lv]+' · '+l.cat,go:'#lesson-'+l.id,s}});
  const C=CH.map(c=>{const hay=norm(c.n+c.d+c.story+CNAME[c.c]);let s=0;if(!n)s=.5;else if(norm(c.n).includes(n))s=2.5;else if(hay.includes(n))s=1;return {k:'실습',t:c.n,sub:CNAME[c.c]+' · '+CLV[c.l],open:c.id,s}});
- const V=[['홈','#home'],['서재','#learn'],['실습',"#practice"],['카드 복습','#cards'],['실습 문제','#practice'],['모의 해킹','#hack'],['랭킹','#rank'],['기록과 배지','#badges'],['설정','#settings'],...LVN.map((x,i)=>[(i+1)+'권 '+x,`#learn-${i}`])].map(([t,go])=>({k:'이동',t,sub:'',go,s:!n?0:norm(t).includes(n)?2:0}));
+ const V=[['홈','#home'],['서재','#learn'],['실습','#lab'],['코드 고치기','#defend'],['관제 연습','#soc'],['모의고사','#exam'],['용어 사전','#glossary'],['도구함','#tools'],['내 노트','#notes'],['카드 복습','#cards'],['플래그 문제','#practice'],['모의 해킹','#hack'],['랭킹','#rank'],['기록과 배지','#badges'],['설정','#settings'],...LVN.map((x,i)=>[(i+1)+'권 '+x,`#learn-${i}`])].map(([t,go])=>({k:'이동',t,sub:'',go,s:!n?0:norm(t).includes(n)?2:0}));
  return [...L,...C,...V].filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,n?30:12);
 }
 function drawCmd(){
@@ -975,7 +992,7 @@ addEventListener('resize',()=>{if(view==='lesson'&&rmode==='book'){const ps=$('#
 
 /* BADGES VIEW */
 function renderBadges(){
- const L=lvInfo();
+ const L=lvInfo();$('#calBox').innerHTML=SP.cal();
  $('#sumRow').innerHTML=[[`Lv.${L.i+1}`,L.t],[R2.xp.toLocaleString('ko-KR'),'경험치'],[`${streak()}일`,'연속 학습'],[`${done.size}/${LESSONS.length}`,'완독한 장'],[`${R2.frag.size}/${LESSONS.length}`,'플래그 조각'],[`${solved.size}/${CH.length}`,'푼 문제']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
  $('#bGrid').innerHTML=BADGES.map(([id,n,d,c])=>{const on=R2.badges[id];return `<div class="badge${on?'':' off'}" style="--c:${c}"><span class="md">${BICON}</span><b>${n}</b><small>${d}${on?'<br>'+on:''}</small></div>`}).join('');
  const got=BOOKS.map((b,i)=>i).filter(i=>R2.books.has(i));
@@ -983,7 +1000,7 @@ function renderBadges(){
 }
 $('#certList').addEventListener('click',e=>{const c=e.target.closest('[data-cert]');if(c)showCert(+c.dataset.cert)});
 /* SETTINGS v3.2.0 */
-const APP_V='3.2.0';
+const APP_V='4.0.0';
 const curTheme=()=>{const t=ld('sl-theme','system');return t==='light'||t==='dark'?t:'system'};
 function applyTheme(t){
  const r=document.documentElement;
@@ -999,20 +1016,21 @@ function renderSettings(){
  const t=curTheme(),L=lvInfo(),bc=BADGES.filter(b=>R2.badges[b[0]]).length,cert=BOOKS.filter((b,i)=>R2.books.has(i)).length;
  const seg=(opts,cur,attr)=>`<div class="sseg" role="group">${opts.map(([v,n])=>`<button type="button" ${attr}="${v}" aria-pressed="${cur===v}">${n}</button>`).join('')}</div>`;
  $('#setRoot').innerHTML=`
- <div class="setcard"><h2>화면</h2><p>테마를 바꿔요. 시스템을 고르면 기기의 다크 모드 설정을 따라가요.</p>
+ <div class="setcard"><h2>화면</h2>
   <div class="srow"><span class="lb">테마<small>${t==='system'?'지금은 기기 설정을 따라가는 중이에요':'직접 고른 테마로 고정했어요'}</small></span>${seg([['system','시스템'],['light','라이트'],['dark','다크']],t,'data-theme-s')}</div>
  </div>
- <div class="setcard"><h2>전자책 읽기</h2><p>책을 펼쳤을 때의 기본값이에요. 읽는 화면 위에서도 바로 바꿀 수 있어요.</p>
+ <div class="setcard"><h2>전자책 읽기</h2>
   <div class="srow"><span class="lb">글자 크기<small>본문 ${fs}px · 15~24px</small></span><div class="fsrow"><button type="button" data-fs="-1" aria-label="글자 작게"${fs<=15?' disabled':''}>가−</button><output id="fsOut">${fs}px</output><button type="button" data-fs="1" aria-label="글자 크게"${fs>=24?' disabled':''}>가+</button></div></div>
   <div class="srow" style="display:block;padding-top:2px"><div class="fsprev" aria-hidden="true">보안은 완벽한 제품이 아니라 끊임없이 관리하는 과정에 가까워요.</div></div>
   <div class="srow"><span class="lb">책넘기기 효과음<small>책장을 넘길 때 바스락 소리를 내요</small></span><label class="sw"><input type="checkbox" id="sndToggle"${R2.snd?' checked':''}><span class="tr"></span><span>${R2.snd?'켜짐':'꺼짐'}</span></label></div>
   <div class="srow"><span class="lb">기본 보기 모드<small>책은 좌우로 넘기고, 스크롤은 위아래로 읽어요</small></span>${seg([['book','책'],['list','스크롤']],rmode,'data-mode-s')}</div>
  </div>
- <div class="setcard"><h2>내 기록 · 랭킹</h2><p>경험치·배지·수료증은 이 브라우저에 저장돼요.</p>
+ <div class="setcard"><h2>내 기록 · 랭킹</h2>
   <div class="setme"><div><b>Lv.${L.i+1}</b><span>${L.t}</span></div><div><b>${R2.xp.toLocaleString('ko-KR')}</b><span>XP</span></div><div><b>${bc} / ${BADGES.length}</b><span>배지</span></div><div><b>${cert} / ${BOOKS.length}</b><span>수료증</span></div></div>
   <div class="setbtns" style="margin-top:14px"><a class="btn pri" href="#rank">랭킹 · 점수 보기</a><a class="btn" href="#badges">기록과 배지</a></div>
  </div>
- <div class="setcard"><h2>앱 정보 · 데이터 관리</h2><p>오프라인 캐시와 학습 기록을 관리해요.</p>
+ ${SP.backupHTML()}
+ <div class="setcard"><h2>앱 정보 · 데이터 관리</h2>
   <div class="srow" style="padding-top:4px"><span class="lb">앱 버전<small>SHIELD LAB · PWA</small></span><span class="ver">v${APP_V}</span></div>
   <div class="srow" style="padding-bottom:4px"><span class="lb">오프라인 캐시<small>새 버전이 나왔는지 서버에 확인하고 캐시를 갱신해요</small></span><button class="btn" type="button" id="cacheBtn">캐시 새로고침</button></div>
   <div class="setnote" id="cacheNote" role="status" aria-live="polite"></div>
@@ -1068,10 +1086,15 @@ document.addEventListener('click',e=>{
  if(location.hash===b.dataset.lab){route()}else location.hash=b.dataset.lab;
 });
 
+/* 4.0 더한 화면 */
+let view='home';
+const SP=SLPLUS({$,$$,esc,ld,sv,LESSONS,CH,BOOKS,LVN,R2,byId,inBook,award,toast,bigToast,TERMS,checkBadges,addDays,dkey,state:()=>({solved,done,known}),view:()=>view,cur:()=>cur});
+const LABV=['cards','practice','hack','defend','soc','exam','glossary','tools','notes'];
+
 /* ROUTER + BACK */
-let view='home';const stack=[];
+const stack=[];
 function rep(h){history.replaceState(null,'',h);stack[stack.length-1]=h}
-function parentOf(){if(view==='lesson'&&cur)return '#learn-'+cur.lv;return '#home'}
+function parentOf(){if(view==='lesson'&&cur)return '#learn-'+cur.lv;return LABV.includes(view)?'#lab':'#home'}
 function goBack(){if(stack.length>1)history.back();else{const p=parentOf();rep(p);route()}}
 function route(keep){
  const h=location.hash.slice(1)||'home';
@@ -1079,20 +1102,21 @@ function route(keep){
  if(h.startsWith('lesson-')){v='lesson';arg=h.slice(7)}
  else if(/^learn-\d$/.test(h)){v='learn';bk=+h.slice(6);if(bk>5)bk=0;lcat='all'}
  else if(h==='learn'){if(bk<0&&lcat==='all')bk=0}
- else if(!['home','practice','rank','cards','badges','hack','settings'].includes(h))v='home';
+ else if(!['home','practice','rank','cards','badges','hack','settings',...SP.views].includes(h))v='home';
  const hh='#'+h;if(stack.length>1&&stack[stack.length-2]===hh)stack.pop();else if(stack[stack.length-1]!==hh)stack.push(hh);
  const prev=view;view=v;
  $('#backBtn').hidden=v==='home';
  if(v!=='lesson'){document.body.classList.remove('reading');cur=null}
  $$('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
- $$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(v==='lesson'?'learn':(v==='cards'||v==='hack')?'practice':v)));
+ $$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(v==='lesson'?'learn':(v==='lab'||LABV.includes(v))?'practice':v)));
  renderLabSeg(v);
  if(v==='home')renderHome();if(v==='learn')renderLearn();if(v==='practice')renderPractice();if(v==='rank')renderRank();
  if(v==='badges')renderBadges();if(v==='cards')renderCards(!keep||prev!=='cards');if(v==='hack')renderHack();
  if(v==='settings')renderSettings();
+ SP.close();if(SP.views.includes(v)){SP.render(v);checkBadges()}
  if(v==='lesson'){if(keep&&cur&&cur.id===arg){const s=pg;pos[arg]=s;renderLesson(arg)}else renderLesson(arg)}
  const l=arg&&byId(arg);
- document.title=(v==='lesson'&&l?l.t:{home:'SHIELD LAB 보안 연습장',learn:'서재',practice:'실습 문제',rank:'랭킹',cards:'카드 복습',badges:'기록과 배지',hack:'모의 해킹',settings:'설정'}[v])+(v==='home'?'':' · SHIELD LAB');
+ document.title=(v==='lesson'&&l?l.t:{home:'SHIELD LAB 보안 연습장',learn:'서재',practice:'실습 문제',rank:'랭킹',cards:'카드 복습',badges:'기록과 배지',hack:'모의 해킹',settings:'설정',...SP.titles}[v])+(v==='home'?'':' · SHIELD LAB');
  refreshProgress();
  if(!keep)scrollTo(0,0);
 }

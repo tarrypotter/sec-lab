@@ -1,14 +1,16 @@
 /* SHIELD LAB · service worker
    문서는 network-first(no-store), 정적 자산은 stale-while-revalidate.
    새 배포가 감지되면 controllerchange 에서 한 번만 새로고침합니다. */
-const VERSION = 'shield-lab-v3.2.0-r3';
+const VERSION = 'shield-lab-v4.0.0';
 const CORE = [
   './',
   './index.html',
-  './hack.css?v=3.2.0',
-  './lessons.js?v=3.2.0',
-  './challenges.js?v=3.2.0',
-  './hacklab.js?v=3.2.0',
+  './hack.css?v=4.0.0',
+  './lessons.js?v=4.0.0',
+  './challenges.js?v=4.0.0',
+  './hacklab.js?v=4.0.0',
+  './plus.js?v=4.0.0',
+  './plus.css?v=4.0.0',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png'

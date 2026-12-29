@@ -1,7 +1,7 @@
 {
   "name": "SHIELD LAB · 보안 연습장",
   "short_name": "SHIELD LAB",
-  "description": "정보보호학과 6권 61개 챕터를 책장을 넘기듯 읽는 전자책 학습 사이트와, 브라우저 안 모의 서버(NEXUS STORE)에서 6가지 웹 취약점을 직접 공격하는 모의 해킹 실습장.",
+  "description": "책으로 배우고, 직접 뚫고 막아 보는 보안 연습장",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
@@ -52,14 +52,12 @@
       "url": "./#learn"
     },
     {
-      "name": "카드 복습",
-      "short_name": "카드",
-      "url": "./#cards"
+      "name": "코드 고치기",
+      "url": "./#defend"
     },
     {
-      "name": "설정",
-      "short_name": "설정",
-      "url": "./#settings"
+      "name": "용어 사전",
+      "url": "./#glossary"
     }
   ]
 }
